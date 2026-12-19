@@ -305,7 +305,7 @@ def build_jsonld(lang: str) -> str:
 def render_index(request: Request, lang: str):
     t = I18N[lang]
     prefix = LANG_PREFIX[lang]
-    return templates.TemplateResponse("index.html", {
+    return templates.TemplateResponse(request, "index.html", {
         "request": request,
         "t": t,
         "lang": lang,
@@ -325,7 +325,7 @@ def render_index(request: Request, lang: str):
 
 def render_legal(request: Request, lang: str, page: str):
     t = I18N[lang]
-    return templates.TemplateResponse("legal.html", {
+    return templates.TemplateResponse(request, "legal.html", {
         "request": request,
         "t": t,
         "lang": lang,
